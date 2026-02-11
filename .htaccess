@@ -1,0 +1,16 @@
+Options -Indexes
+
+# Bloquear archivos sensibles
+<Files ".env">
+  Require all denied
+</Files>
+
+# Evitar que se vean directorios
+<IfModule mod_autoindex.c>
+  Options -Indexes
+</IfModule>
+
+# (Opcional) fuerza HTTPS si tu hosting lo permite
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
